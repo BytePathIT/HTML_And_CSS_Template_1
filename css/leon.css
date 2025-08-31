@@ -299,7 +299,7 @@ body {
 }
 
 
-/* Services */
+/**** Services *****/
 .services {
     padding: var(--section-padding) 0;
 }
@@ -369,6 +369,7 @@ body {
 
 .services .container .down .image-wrapper {
     position: relative;
+    text-align: center;
 
 }
 
@@ -441,14 +442,20 @@ body {
 
 .about .container .down {
 
-
     display: flex;
     margin-top: 100px;
 
     justify-content: space-between;
-    justify-content: center;
     flex-wrap: wrap;
 
+}
+
+@media (max-width: 1000px) {
+    .about .container .down {
+        flex-direction: column;
+        text-align: center;
+
+    }
 
 
 }
@@ -473,10 +480,14 @@ body {
     position: absolute;
     z-index: -1;
     top: -40px;
+    left: -40px;
+}
 
+@media (max-width: 991px) {
 
-
-
+    .about .container .down .image-wrapper {
+        margin: 0 auto 80px;
+    }
 }
 
 .about .container .down .image-wrapper::after {
@@ -484,55 +495,78 @@ body {
 
     width: 120px;
     height: 300px;
-    top: -15%;
+
 
     border-left: 80px solid var(--main-color);
     border-bottom: 80px solid var(--main-color);
+
     position: absolute;
     z-index: -1;
-    top: 60px;
+    top: -40px;
     right: -150px;
 
+}
 
+@media (max-width:1000px) {
+
+    .about .container .down .image-wrapper::before,
+    .about .container .down .image-wrapper::after {
+        display: none;
+    }
 
 
 }
 
 
+.about .container .down .text {
+    flex-basis: calc(100% - 500px);
+    line-height: 2;
 
+}
 
-.about .container .down p {
+.about .container .down p:first-of-type {
+
     margin-bottom: 50px;
-    /* margin: 50px; */
-    /* word-break: break-all; */
-    color: #777;
-    line-height: 1.6;
-    text-align: center;
+    font-weight: bold;
 }
+
+
 
 .about .container .down .text hr {
-    background-color: var(--main-color);
+
+    border-color: var(--main-color);
     width: 50%;
-    height: 1px;
+    display: inline-block;
+
 
 }
 
+.about .container .down .text p:last-of-type {
+
+    line-height: 2;
+    color: #777;
+}
 
 
-/* Contact */
+/**** Contact ****/
 
 
 .contact {
     padding: var(--section-padding) 0;
+    background-color: var(--section-background);
+
+}
+
+.contact .container .down {
     text-align: center;
 }
 
-.contact .container .down p {
+.contact .container .down .label {
     color: var(--secondary-color);
     letter-spacing: -2px;
 }
 
-.contact .container .down a {
+.contact .container .down .link {
     color: var(--main-color);
     text-decoration: none;
 }
@@ -545,10 +579,10 @@ body {
 
 }
 
-@media (max-width: 700px) {
+@media (max-width: 767px) {
 
-    .contact .container .down>p,
-    .contact .container .down a {
+    .contact .container .down .label,
+    .contact .container .down .link {
         font-size: 25px;
 
 
@@ -565,14 +599,15 @@ body {
     display: flex;
 
     justify-content: center;
-
     align-items: center;
+    font-size: 16;
 
 
 }
 
 .contact .container .down .social i {
-    margin: 10px;
+
+    margin-left: 10px;
     color: var(--secondary-color)
 }
 
@@ -580,4 +615,23 @@ body {
 
 
 
-/*  */
+/**** Footer ****/
+
+.footer {
+    background-color: var(--secondary-color);
+    color: #eee;
+    padding: 10px 2px;
+    text-align: center;
+    font-size: 18px;
+
+}
+
+
+
+.footer .container span {
+
+
+    font-weight: bold;
+    color: var(--main-color);
+
+}
